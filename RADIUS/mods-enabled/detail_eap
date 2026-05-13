@@ -1,0 +1,9 @@
+detail detail_eap {
+    filename = ${radacctdir}/%{Packet-Src-IP-Address}/eap/detail-%Y%m%d
+    permissions = 0640
+    group = freerad
+    header = "%t"
+    locking = no
+    escape_filenames = no
+    log_packet_header = no
+}

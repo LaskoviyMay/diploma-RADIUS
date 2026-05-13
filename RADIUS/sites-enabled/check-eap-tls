@@ -1,0 +1,19 @@
+server check-eap-tls {
+
+    authorize {
+        ldap
+
+        if (fail || notfound || invalid) {
+            reject
+        }
+
+        if (ok) {
+            update control {
+                Auth-Type := Accept
+            }
+        }
+    }
+
+    authenticate {
+    }
+}

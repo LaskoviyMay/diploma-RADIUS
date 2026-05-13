@@ -1,0 +1,484 @@
+MES2300-ACCESS#sh running-config
+vlan database
+ vlan 305,310,340,350,370
+exit
+!
+dot1x system-auth-control
+dot1x mac-auth radius
+!
+arp timeout 1
+!
+ip dhcp server
+ip dhcp pool network Users
+ address low 172.28.7.2 high 172.28.7.254 255.255.255.0
+ default-router 172.28.7.1
+exit
+!
+ip dhcp pool network Guest2
+ address low 172.28.8.2 high 172.28.8.254 255.255.255.0
+exit
+!
+ip dhcp pool network Guests
+ address low 172.28.6.2 high 172.28.6.254 255.255.255.0
+ default-router 172.28.6.1
+exit
+!
+!
+hostname MES2300-ACCESS
+!
+encrypted radius-server host 172.28.10.4 key 
+encrypted radius-server host 172.28.10.5 key 
+radius-server retransmit 1
+radius-server timeout 2
+radius-server deadtime 1
+!
+aaa accounting dot1x start-stop group radius
+!
+line ssh
+ password  encrypted
+exit
+!
+enable password level 15 encrypted 
+!
+username admin password encrypted  privilege 15
+!
+ip ssh server
+!
+interface GigabitEthernet1/0/1
+ switchport mode trunk
+ switchport trunk allowed vlan add 305,310,340,350,370
+exit
+!
+interface GigabitEthernet1/0/2
+ switchport access vlan 310
+exit
+!
+interface GigabitEthernet1/0/3
+ dot1x guest-vlan enable
+ dot1x reauthentication
+ dot1x timeout quiet-period 10
+ dot1x timeout reauth-period 300
+ dot1x timeout server-timeout 4
+ dot1x timeout supp-timeout 2
+ dot1x authentication 802.1x mac
+ dot1x radius-attributes vlan
+ dot1x max-login-attempts 3
+ dot1x timeout silence-period 60
+ dot1x timeout supplicant-held-period 2
+ dot1x eap-max-retrans 1
+ dot1x port-control auto
+ spanning-tree portfast
+ switchport access vlan 350
+exit
+!
+interface GigabitEthernet1/0/4
+ dot1x guest-vlan enable
+ dot1x reauthentication
+ dot1x timeout quiet-period 10
+ dot1x timeout reauth-period 300
+ dot1x timeout server-timeout 4
+ dot1x timeout supp-timeout 2
+ dot1x authentication 802.1x mac
+ dot1x radius-attributes vlan
+ dot1x max-login-attempts 3
+ dot1x timeout silence-period 60
+ dot1x timeout supplicant-held-period 2
+ dot1x eap-max-retrans 1
+ dot1x port-control auto
+ spanning-tree portfast
+exit
+!
+interface GigabitEthernet1/0/5
+ dot1x guest-vlan enable
+ dot1x reauthentication
+ dot1x timeout quiet-period 10
+ dot1x timeout reauth-period 300
+ dot1x timeout server-timeout 4
+ dot1x timeout supp-timeout 2
+ dot1x authentication 802.1x mac
+ dot1x radius-attributes vlan
+ dot1x max-login-attempts 3
+ dot1x timeout silence-period 60
+ dot1x timeout supplicant-held-period 2
+ dot1x eap-max-retrans 1
+ dot1x port-control auto
+ spanning-tree portfast
+ switchport access vlan 350
+exit
+!
+interface GigabitEthernet1/0/6
+ dot1x guest-vlan enable
+ dot1x reauthentication
+ dot1x timeout quiet-period 10
+ dot1x timeout reauth-period 300
+ dot1x timeout server-timeout 4
+ dot1x timeout supp-timeout 2
+ dot1x authentication 802.1x mac
+ dot1x radius-attributes vlan
+ dot1x max-login-attempts 3
+ dot1x timeout silence-period 60
+ dot1x timeout supplicant-held-period 2
+ dot1x eap-max-retrans 1
+ dot1x port-control auto
+ spanning-tree portfast
+ switchport access vlan 350
+exit
+!
+interface GigabitEthernet1/0/7
+ dot1x guest-vlan enable
+ dot1x reauthentication
+ dot1x timeout quiet-period 10
+ dot1x timeout reauth-period 300
+ dot1x timeout server-timeout 4
+ dot1x timeout supp-timeout 2
+ dot1x authentication 802.1x mac
+ dot1x radius-attributes vlan
+ dot1x max-login-attempts 3
+ dot1x timeout silence-period 60
+ dot1x timeout supplicant-held-period 2
+ dot1x eap-max-retrans 1
+ dot1x port-control auto
+ spanning-tree portfast
+ switchport access vlan 350
+exit
+!
+interface GigabitEthernet1/0/8
+ dot1x guest-vlan enable
+ dot1x reauthentication
+ dot1x timeout quiet-period 10
+ dot1x timeout reauth-period 300
+ dot1x timeout server-timeout 4
+ dot1x timeout supp-timeout 2
+ dot1x authentication 802.1x mac
+ dot1x radius-attributes vlan
+ dot1x max-login-attempts 3
+ dot1x timeout silence-period 60
+ dot1x timeout supplicant-held-period 2
+ dot1x eap-max-retrans 1
+ dot1x port-control auto
+ spanning-tree portfast
+ switchport access vlan 350
+exit
+!
+interface GigabitEthernet1/0/9
+ dot1x guest-vlan enable
+ dot1x reauthentication
+ dot1x timeout quiet-period 10
+ dot1x timeout reauth-period 300
+ dot1x timeout server-timeout 4
+ dot1x timeout supp-timeout 2
+ dot1x authentication 802.1x mac
+ dot1x radius-attributes vlan
+ dot1x max-login-attempts 3
+ dot1x timeout silence-period 60
+ dot1x timeout supplicant-held-period 2
+ dot1x eap-max-retrans 1
+ dot1x port-control auto
+ spanning-tree portfast
+ switchport access vlan 350
+exit
+!
+interface GigabitEthernet1/0/10
+ dot1x guest-vlan enable
+ dot1x reauthentication
+ dot1x timeout quiet-period 10
+ dot1x timeout reauth-period 300
+ dot1x timeout server-timeout 4
+ dot1x timeout supp-timeout 2
+ dot1x authentication 802.1x mac
+ dot1x radius-attributes vlan
+ dot1x max-login-attempts 3
+ dot1x timeout silence-period 60
+ dot1x timeout supplicant-held-period 2
+ dot1x eap-max-retrans 1
+ dot1x port-control auto
+ spanning-tree portfast
+ switchport access vlan 350
+exit
+!
+interface GigabitEthernet1/0/11
+ dot1x guest-vlan enable
+ dot1x reauthentication
+ dot1x timeout quiet-period 10
+ dot1x timeout reauth-period 300
+ dot1x timeout server-timeout 4
+ dot1x timeout supp-timeout 2
+ dot1x authentication 802.1x mac
+ dot1x radius-attributes vlan
+ dot1x max-login-attempts 3
+ dot1x timeout silence-period 60
+ dot1x timeout supplicant-held-period 2
+ dot1x eap-max-retrans 1
+ dot1x port-control auto
+ spanning-tree portfast
+ switchport access vlan 350
+exit
+!
+interface GigabitEthernet1/0/12
+ dot1x guest-vlan enable
+ dot1x reauthentication
+ dot1x timeout quiet-period 10
+ dot1x timeout reauth-period 300
+ dot1x timeout server-timeout 4
+ dot1x timeout supp-timeout 2
+ dot1x authentication 802.1x mac
+ dot1x radius-attributes vlan
+ dot1x max-login-attempts 3
+ dot1x timeout silence-period 60
+ dot1x timeout supplicant-held-period 2
+ dot1x eap-max-retrans 1
+ dot1x port-control auto
+ spanning-tree portfast
+ switchport access vlan 350
+exit
+!
+interface GigabitEthernet1/0/13
+ dot1x guest-vlan enable
+ dot1x reauthentication
+ dot1x timeout quiet-period 10
+ dot1x timeout reauth-period 300
+ dot1x timeout server-timeout 4
+ dot1x timeout supp-timeout 2
+ dot1x authentication 802.1x mac
+ dot1x radius-attributes vlan
+ dot1x max-login-attempts 3
+ dot1x timeout silence-period 60
+ dot1x timeout supplicant-held-period 2
+ dot1x eap-max-retrans 1
+ dot1x port-control auto
+ spanning-tree portfast
+ switchport access vlan 350
+exit
+!
+interface GigabitEthernet1/0/14
+ dot1x guest-vlan enable
+ dot1x reauthentication
+ dot1x timeout quiet-period 10
+ dot1x timeout reauth-period 300
+ dot1x timeout server-timeout 4
+ dot1x timeout supp-timeout 2
+ dot1x authentication 802.1x mac
+ dot1x radius-attributes vlan
+ dot1x max-login-attempts 3
+ dot1x timeout silence-period 60
+ dot1x timeout supplicant-held-period 2
+ dot1x eap-max-retrans 1
+ dot1x port-control auto
+ spanning-tree portfast
+ switchport access vlan 350
+exit
+!
+interface GigabitEthernet1/0/15
+ dot1x guest-vlan enable
+ dot1x reauthentication
+ dot1x timeout quiet-period 10
+ dot1x timeout reauth-period 300
+ dot1x timeout server-timeout 4
+ dot1x timeout supp-timeout 2
+ dot1x authentication 802.1x mac
+ dot1x radius-attributes vlan
+ dot1x max-login-attempts 3
+ dot1x timeout silence-period 60
+ dot1x timeout supplicant-held-period 2
+ dot1x eap-max-retrans 1
+ dot1x port-control auto
+ spanning-tree portfast
+ switchport access vlan 350
+exit
+!
+interface GigabitEthernet1/0/16
+ dot1x guest-vlan enable
+ dot1x reauthentication
+ dot1x timeout quiet-period 10
+ dot1x timeout reauth-period 300
+ dot1x timeout server-timeout 4
+ dot1x timeout supp-timeout 2
+ dot1x authentication 802.1x mac
+ dot1x radius-attributes vlan
+ dot1x max-login-attempts 3
+ dot1x timeout silence-period 60
+ dot1x timeout supplicant-held-period 2
+ dot1x eap-max-retrans 1
+ dot1x port-control auto
+ spanning-tree portfast
+ switchport access vlan 350
+exit
+!
+interface GigabitEthernet1/0/17
+ dot1x guest-vlan enable
+ dot1x reauthentication
+ dot1x timeout quiet-period 10
+ dot1x timeout reauth-period 300
+ dot1x timeout server-timeout 4
+ dot1x timeout supp-timeout 2
+ dot1x authentication 802.1x mac
+ dot1x radius-attributes vlan
+ dot1x max-login-attempts 3
+ dot1x timeout silence-period 60
+ dot1x timeout supplicant-held-period 2
+ dot1x eap-max-retrans 1
+ dot1x port-control auto
+ spanning-tree portfast
+ switchport access vlan 350
+exit
+!
+interface GigabitEthernet1/0/18
+ dot1x guest-vlan enable
+ dot1x reauthentication
+ dot1x timeout quiet-period 10
+ dot1x timeout reauth-period 300
+ dot1x timeout server-timeout 4
+ dot1x timeout supp-timeout 2
+ dot1x authentication 802.1x mac
+ dot1x radius-attributes vlan
+ dot1x max-login-attempts 3
+ dot1x timeout silence-period 60
+ dot1x timeout supplicant-held-period 2
+ dot1x eap-max-retrans 1
+ dot1x port-control auto
+ spanning-tree portfast
+ switchport access vlan 350
+exit
+!
+interface GigabitEthernet1/0/19
+ dot1x guest-vlan enable
+ dot1x reauthentication
+ dot1x timeout quiet-period 10
+ dot1x timeout reauth-period 300
+ dot1x timeout server-timeout 4
+ dot1x timeout supp-timeout 2
+ dot1x authentication 802.1x mac
+ dot1x radius-attributes vlan
+ dot1x max-login-attempts 3
+ dot1x timeout silence-period 60
+ dot1x timeout supplicant-held-period 2
+ dot1x eap-max-retrans 1
+ dot1x port-control auto
+ spanning-tree portfast
+ switchport access vlan 350
+exit
+!
+interface GigabitEthernet1/0/20
+ dot1x guest-vlan enable
+ dot1x reauthentication
+ dot1x timeout quiet-period 10
+ dot1x timeout reauth-period 300
+ dot1x timeout server-timeout 4
+ dot1x timeout supp-timeout 2
+ dot1x authentication 802.1x mac
+ dot1x radius-attributes vlan
+ dot1x max-login-attempts 3
+ dot1x timeout silence-period 60
+ dot1x timeout supplicant-held-period 2
+ dot1x eap-max-retrans 1
+ dot1x port-control auto
+ spanning-tree portfast
+ switchport access vlan 350
+exit
+!
+interface GigabitEthernet1/0/21
+ dot1x guest-vlan enable
+ dot1x reauthentication
+ dot1x timeout quiet-period 10
+ dot1x timeout reauth-period 300
+ dot1x timeout server-timeout 4
+ dot1x timeout supp-timeout 2
+ dot1x authentication 802.1x mac
+ dot1x radius-attributes vlan
+ dot1x max-login-attempts 3
+ dot1x timeout silence-period 60
+ dot1x timeout supplicant-held-period 2
+ dot1x eap-max-retrans 1
+ dot1x port-control auto
+ spanning-tree portfast
+ switchport access vlan 350
+exit
+!
+interface GigabitEthernet1/0/22
+ dot1x guest-vlan enable
+ dot1x reauthentication
+ dot1x timeout quiet-period 10
+ dot1x timeout reauth-period 300
+ dot1x timeout server-timeout 4
+ dot1x timeout supp-timeout 2
+ dot1x authentication 802.1x mac
+ dot1x radius-attributes vlan
+ dot1x max-login-attempts 3
+ dot1x timeout silence-period 60
+ dot1x timeout supplicant-held-period 2
+ dot1x eap-max-retrans 1
+ dot1x port-control auto
+ spanning-tree portfast
+ switchport access vlan 350
+exit
+!
+interface GigabitEthernet1/0/23
+ dot1x guest-vlan enable
+ dot1x reauthentication
+ dot1x timeout quiet-period 10
+ dot1x timeout reauth-period 300
+ dot1x timeout server-timeout 4
+ dot1x timeout supp-timeout 2
+ dot1x authentication 802.1x mac
+ dot1x radius-attributes vlan
+ dot1x max-login-attempts 3
+ dot1x timeout silence-period 60
+ dot1x timeout supplicant-held-period 2
+ dot1x eap-max-retrans 1
+ dot1x port-control auto
+ spanning-tree portfast
+ switchport access vlan 350
+exit
+!
+interface GigabitEthernet1/0/24
+ dot1x guest-vlan enable
+ dot1x reauthentication
+ dot1x timeout quiet-period 10
+ dot1x timeout reauth-period 300
+ dot1x timeout server-timeout 4
+ dot1x timeout supp-timeout 2
+ dot1x authentication 802.1x mac
+ dot1x radius-attributes vlan
+ dot1x max-login-attempts 3
+ dot1x timeout silence-period 60
+ dot1x timeout supplicant-held-period 2
+ dot1x eap-max-retrans 1
+ dot1x port-control auto
+ spanning-tree portfast
+ switchport access vlan 350
+exit
+!
+interface vlan 1
+ no ip address dhcp
+exit
+!
+interface vlan 305
+ name Management
+ ip address 172.28.5.2 255.255.255.0
+exit
+!
+interface vlan 310
+ name OOB
+ ip address 172.28.1.10 255.255.255.0
+exit
+!
+interface vlan 340
+ name Guest-Isolated
+ ip address 172.28.6.1 255.255.255.0
+ dot1x guest-vlan
+exit
+!
+interface vlan 350
+ name AAA-Users
+ ip address 172.28.7.1 255.255.255.0
+exit
+!
+interface vlan 370
+ name Guest-Internet
+ ip address 172.28.8.1 255.255.255.0
+exit
+!
+!
+ip default-gateway 172.28.5.1
+!
+end

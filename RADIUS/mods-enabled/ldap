@@ -1,0 +1,47 @@
+ldap {
+    server = 'srv-dc-01.stzib.local srv-dc-02.stzib.local'
+    port   = 636
+
+    identity = 'uid=radmin,cn=users,cn=accounts,dc=stzib,dc=local'
+    password = 'SECRET'
+
+    base_dn = 'dc=stzib,dc=local'
+
+    # TLS
+    tls {
+        ca_file      = /etc/freeradius/3.0/certs/ca-chain.pem
+        require_cert = "demand"
+    }
+
+    # Поиск хостов (компьютеров) в FreeIPA
+    user {
+        base_dn = "cn=computers,cn=accounts,${..base_dn}"
+        filter  = "(fqdn=%{TLS-Client-Cert-Common-Name})"
+        scope   = 'sub'
+    }
+
+    # Поиск групп хостов
+    group {
+        base_dn        = "cn=hostgroups,cn=accounts,${..base_dn}"
+        filter         = "(member=%{control:Ldap-UserDn})"
+        scope          = 'sub'
+        name_attribute = cn
+    }
+
+    # Таймауты
+    timeout     = 10
+    timelimit   = 5
+    net_timeout = 3
+
+    # Пул соединений
+    pool {
+        start        = 2
+        min          = 2
+        max          = 10
+        spare        = 3
+        uses         = 0
+        retry_delay  = 30
+        lifetime     = 0
+        idle_timeout = 60
+    }
+}

@@ -1,0 +1,266 @@
+SW-IB_Core#sh running-config
+ip vrf MGMT
+exit
+!
+!
+spanning-tree priority 4096
+!
+vlan database
+ vlan 110,120,130,140,300-303,311-317,404
+exit
+!
+dot1x system-auth-control
+!
+ip dhcp pool network Guest
+ address low 172.28.44.3 high 172.28.44.254 255.255.255.0
+ default-router 172.28.44.1
+ dns-server 8.8.8.8
+exit
+!
+!
+hostname SW-IB_Core
+!
+encrypted radius-server host 172.28.10.4 key 
+encrypted radius-server host 172.28.10.5 key 
+radius-server retransmit 1
+radius-server timeout 2
+radius-server deadtime 1
+!
+aaa accounting dot1x start-stop group radius
+!
+username admin password encrypted privilege 15
+!
+ip ssh server
+!
+clock timezone MSK +3
+!
+no ip telnet server
+!
+interface TenGigabitEthernet1/0/1
+ description to_SRV-Virt_IB-01_te1
+ channel-group 2 mode auto
+exit
+!
+interface TenGigabitEthernet1/0/2
+ description to_SRV-Virt_IB-02_te1
+ channel-group 3 mode auto
+exit
+!
+interface TenGigabitEthernet1/0/3
+ dot1x host-mode multi-sessions
+ dot1x reauthentication
+ dot1x timeout quiet-period 10
+ dot1x timeout reauth-period 300
+ dot1x timeout server-timeout 4
+ dot1x timeout supp-timeout 2
+ dot1x timeout silence-period 60
+ dot1x timeout supplicant-held-period 2
+ description AAA-VIRT
+ spanning-tree portfast
+ switchport access vlan 140
+exit
+!
+interface TenGigabitEthernet1/0/6
+ description to_SW-IB_MGMT
+ channel-group 6 mode auto
+exit
+!
+interface TenGigabitEthernet1/0/27
+ shutdown
+ description to_STZ
+ switchport mode trunk
+ switchport trunk allowed vlan add 315
+exit
+!
+interface TenGigabitEthernet1/0/28
+ description to_FW-IB
+ channel-group 1 mode auto
+exit
+!
+interface TenGigabitEthernet1/0/29
+ description to_Vipnet_in
+ channel-group 4 mode auto
+exit
+!
+interface TenGigabitEthernet1/0/30
+ description to_Vipnet_out
+ channel-group 5 mode auto
+exit
+!
+interface TenGigabitEthernet2/0/1
+ description to_SRV-Virt_IB-01_te2
+ channel-group 2 mode auto
+exit
+!
+interface TenGigabitEthernet2/0/2
+ description to_SRV-Virt_IB-02_te2
+ channel-group 3 mode auto
+exit
+!
+interface TenGigabitEthernet2/0/3
+ dot1x reauthentication
+ dot1x timeout reauth-period 300
+ dot1x timeout supp-timeout 2
+ dot1x timeout silence-period 60
+ dot1x timeout supplicant-held-period 2
+ dot1x port-control auto
+ description AAA-virtualization
+ spanning-tree portfast
+ switchport mode trunk
+ switchport trunk allowed vlan add 120,130,140,311
+exit
+!
+interface TenGigabitEthernet2/0/6
+ description to_SW-IB_MGMT
+ channel-group 6 mode auto
+exit
+!
+interface TenGigabitEthernet2/0/28
+ description to_FW-IB
+ channel-group 1 mode auto
+exit
+!
+interface TenGigabitEthernet2/0/29
+ description to_Vipnet_in
+ channel-group 4 mode auto
+exit
+!
+interface TenGigabitEthernet2/0/30
+ description to_Vipnet_out
+ channel-group 5 mode auto
+exit
+!
+interface Port-Channel1
+ description to_FW-IB
+ switchport mode trunk
+ switchport trunk allowed vlan add 300,302
+exit
+!
+interface Port-Channel2
+ description to_SRV-Virt_IB-01
+ switchport mode trunk
+ switchport trunk allowed vlan add 110,311-314,316-317
+exit
+!
+interface Port-Channel3
+ description to_SRV-Virt_IB-02
+ switchport mode trunk
+ switchport trunk allowed vlan add 110,311-314,316-317
+ switchport trunk native vlan 301
+exit
+!
+interface Port-Channel4
+ description to_Vipnet_in
+ switchport access vlan 301
+exit
+!
+interface Port-Channel5
+ description to_Vipnet_out
+ switchport access vlan 302
+exit
+!
+interface Port-Channel6
+ description to_SW-IB_MGMT
+ switchport access vlan 303
+exit
+!
+interface vlan 1
+ no ip address dhcp
+ shutdown
+exit
+!
+interface vlan 110
+ name Radius-MGMT
+ ip address 172.28.10.1 255.255.255.240
+exit
+!
+interface vlan 120
+ name Service-1
+ ip address 172.28.20.1 255.255.255.248
+exit
+!
+interface vlan 130
+ name Service-2
+ ip address 172.28.30.1 255.255.255.248
+exit
+!
+interface vlan 140
+ name Service-3
+ ip address 172.28.40.1 255.255.255.248
+exit
+!
+interface vlan 300
+ name FW-Core
+ ip address 172.28.3.2 255.255.255.248
+exit
+!
+interface vlan 301
+ name Core-Vipnet
+ ip address 172.28.3.18 255.255.255.248
+exit
+!
+interface vlan 302
+ name FW-Vipnet
+exit
+!
+interface vlan 303
+ name Core-MGMT
+ ip address 172.28.3.65 255.255.255.252
+exit
+!
+interface vlan 311
+ name MGMT-Services
+ ip address 172.28.4.1 255.255.255.224
+exit
+!
+interface vlan 312
+ name PKI-Services
+ ip address 172.28.3.33 255.255.255.224
+ ip address 172.28.4.33 255.255.255.224
+exit
+!
+interface vlan 313
+ name Vipnet-Services
+ ip address 172.28.4.65 255.255.255.224
+exit
+!
+interface vlan 314
+ name Monitoring
+ ip address 172.28.4.97 255.255.255.224
+exit
+!
+interface vlan 315
+ name Migrate
+ ip address 172.28.3.69 255.255.255.252
+ shutdown
+exit
+!
+interface vlan 316
+ name Res-Node1
+ ip address 172.28.4.129 255.255.255.224
+exit
+!
+interface vlan 317
+ name Res-Node2
+ ip address 172.28.4.161 255.255.255.224
+exit
+!
+interface vlan 404
+ name Guest
+ ip address 172.28.44.1 255.255.255.0
+ dot1x guest-vlan
+exit
+!
+interface oob
+ ip vrf MGMT
+ ip address 172.28.1.2 255.255.255.0
+ no ip address dhcp
+exit
+!
+ip default-gateway 172.28.3.1
+ip route 192.168.200.0 /24 172.28.3.70
+!
+ip default-gateway 172.28.1.1 vrf MGMT
+!
+end
+

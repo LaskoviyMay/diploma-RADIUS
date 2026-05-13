@@ -1,0 +1,171 @@
+server default {
+
+# ============================================================
+# Auth (1812) и Acct (1813)
+# ============================================================
+listen {
+    type = auth
+    ipaddr = *
+    port = 0
+    limit {
+        max_connections = 16
+        lifetime = 0
+        idle_timeout = 30
+    }
+}
+
+listen {
+    ipaddr = *
+    port = 0
+    type = acct
+    limit {
+    }
+}
+
+listen {
+    type = auth
+    ipv6addr = ::
+    port = 0
+    limit {
+        max_connections = 16
+        lifetime = 0
+        idle_timeout = 30
+    }
+}
+
+listen {
+    ipv6addr = ::
+    port = 0
+    type = acct
+}
+
+# ============================================================
+# AUTHORIZE — определяем, что делать с запросом
+# ============================================================
+authorize {
+    filter_username
+    preprocess
+
+    # MAB: User-Name = MAC-адрес
+    if (&User-Name =~ /^([0-9a-fA-F]{2}[:-]?){5}[0-9a-fA-F]{2}$/) {
+        # MAB разрешен только с пользовательского и серверного NAS
+        if (!(&NAS-IP-Address == 172.28.5.2 || &NAS-IP-Address == 172.28.10.1)) {
+            reject
+        }
+        update control {
+            Auth-Type := Accept
+        }
+        update request {
+            Service-Type := Call-Check
+        }
+    }
+    else {
+        # EAPOL / EAP-TLS
+        eap {
+            ok = return
+        }
+        # LDAP-проверка объекта в FreeIPA (host/uid)
+        ldap
+        if ((ok || updated) && User-Password) {
+            update control {
+                Auth-Type := ldap
+            }
+        }
+    }
+
+    expiration
+    logintime
+    pap
+}
+
+# ============================================================
+# AUTHENTICATE — методы проверки
+# ============================================================
+authenticate {
+    Auth-Type PAP {
+        pap
+    }
+    Auth-Type CHAP {
+        chap
+    }
+    Auth-Type MS-CHAP {
+        mschap
+    }
+    Auth-Type LDAP {
+        ldap
+    }
+    eap
+}
+
+# ============================================================
+# PREACCT / ACCOUNTING — учёт сессий
+# ============================================================
+preacct {
+    preprocess
+    acct_unique
+    suffix
+    files
+}
+
+accounting {
+    # Разделение логов: MAB → detail_mab, EAP → detail_eap
+    if (&User-Name =~ /^([0-9a-fA-F]{2}[:-]?){5}[0-9a-fA-F]{2}$/) {
+        detail_mab
+    }
+    else {
+        detail_eap
+    }
+
+    unix
+    exec
+    attr_filter.accounting_response
+}
+
+session {
+}
+
+# ============================================================
+# POST-AUTH — назначение VLAN
+# ============================================================
+post-auth {
+    # VLAN назначается ТОЛЬКО для пользовательского сегмента (172.28.5.2).
+    if (&NAS-IP-Address == 172.28.5.2) {
+        if (&User-Name =~ /^([0-9a-fA-F]{2}[:-]?){5}[0-9a-fA-F]{2}$/) {
+            # MAB → гостевой VLAN 370
+            update reply {
+                Tunnel-Type             := VLAN
+                Tunnel-Medium-Type      := IEEE-802
+                Tunnel-Private-Group-Id := "370"
+            }
+        }
+        else {
+            # EAP-TLS → рабочий VLAN 350
+            update reply {
+                Tunnel-Type             := VLAN
+                Tunnel-Medium-Type      := IEEE-802
+                Tunnel-Private-Group-Id := "350"
+            }
+        }
+    }
+
+    update {
+        &reply: += &session-state:
+    }
+
+    exec
+    remove_reply_message_if_eap
+
+    Post-Auth-Type REJECT {
+        attr_filter.access_reject
+        eap
+        remove_reply_message_if_eap
+    }
+
+    Post-Auth-Type Challenge {
+    }
+
+    Post-Auth-Type Client-Lost {
+    }
+}
+
+}

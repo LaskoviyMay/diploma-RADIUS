@@ -1,0 +1,36 @@
+eap {
+    default_eap_type = tls
+    timer_expire = 60
+    ignore_unknown_eap_types = no
+    cisco_accounting_username_bug = no
+    max_sessions = 4096
+
+    tls-config tls-common {
+        private_key_password = SECRET
+        private_key_file = /etc/freeradius/3.0/certs/radius-1.key
+        certificate_file = /etc/freeradius/3.0/certs/radius-1.pem
+        ca_file = /etc/freeradius/3.0/certs/ca-chain.pem
+        dh_file = /etc/freeradius/3.0/certs/dh
+        random_file = /etc/freeradius/3.0/certs/random
+        fragment_size = 1024
+        include_length = yes
+        check_crl = no
+        cipher_list = "DEFAULT"
+        ecdh_curve = "prime256v1"
+
+        ocsp {
+            enable = yes
+            override_cert_url = yes
+            url = "http://va.stzfmba.ru:8080/aeca-va/ocsp"
+            use_nonce = no
+            timeout = 5
+            softfail = no
+        }
+    }
+
+    tls {
+        tls = tls-common
+        require_client_cert = yes
+        virtual_server = check-eap-tls
+    }
+}
